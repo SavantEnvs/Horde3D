@@ -1,0 +1,11 @@
+project: savantenvs/Horde3D
+target: load_geometry
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/load_geometry/testsuite
+
+cmds:
+  - cmd: /mayhem/load_geometry
+    libfuzzer: true
+    timeout: 5

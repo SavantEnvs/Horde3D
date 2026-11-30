@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset><unit name="meter" meter="1"/><up_axis>Y_UP</up_axis></asset>
+  <library_images><image id="tex" name="tex"><init_from>tex.png</init_from></image></library_images>
+  <library_effects>
+    <effect id="fx">
+      <profile_COMMON>
+        <newparam sid="surf"><surface type="2D"><init_from>tex</init_from></surface></newparam>
+        <newparam sid="samp"><sampler2D><source>surf</source></sampler2D></newparam>
+        <technique sid="common"><phong><diffuse><texture texture="samp" texcoord="UV"/></diffuse></phong></technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_materials><material id="mat" name="mat"><instance_effect url="#fx"/></material></library_materials>
+  <library_geometries>
+    <geometry id="quad-mesh" name="quad">
+      <mesh>
+        <source id="pos"><float_array id="pos-a" count="12">-1 -1 0 1 -1 0 1 1 0 -1 1 0</float_array>
+          <technique_common><accessor source="#pos-a" count="4" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+        <source id="nrm"><float_array id="nrm-a" count="3">0 0 1</float_array>
+          <technique_common><accessor source="#nrm-a" count="1" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+        <source id="uv"><float_array id="uv-a" count="8">0 0 1 0 1 1 0 1</float_array>
+          <technique_common><accessor source="#uv-a" count="4" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+        <vertices id="verts"><input semantic="POSITION" source="#pos"/></vertices>
+        <triangles material="m" count="2">
+          <input semantic="VERTEX" source="#verts" offset="0"/>
+          <input semantic="NORMAL" source="#nrm" offset="1"/>
+          <input semantic="TEXCOORD" source="#uv" offset="2" set="0"/>
+          <p>0 0 0 1 0 1 2 0 2 0 0 0 2 0 2 3 0 3</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="scene">
+      <node id="quad" name="quad">
+        <translate>0 1 0</translate><rotate>0 1 0 45</rotate><scale>1 2 1</scale>
+        <instance_geometry url="#quad-mesh">
+          <bind_material><technique_common><instance_material symbol="m" target="#mat"/></technique_common></bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene><instance_visual_scene url="#scene"/></scene>
+</COLLADA>

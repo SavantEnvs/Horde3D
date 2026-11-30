@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset><up_axis>Y_UP</up_axis></asset>
+  <library_animations>
+    <animation id="bone-anim">
+      <source id="t"><float_array id="t-a" count="3">0 0.5 1</float_array>
+        <technique_common><accessor source="#t-a" count="3" stride="1"><param name="TIME" type="float"/></accessor></technique_common></source>
+      <source id="m"><float_array id="m-a" count="48">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1  1 0 0 1 0 1 0 0 0 0 1 0 0 0 0 1  1 0 0 2 0 1 0 0 0 0 1 0 0 0 0 1</float_array>
+        <technique_common><accessor source="#m-a" count="3" stride="16"><param name="TRANSFORM" type="float4x4"/></accessor></technique_common></source>
+      <source id="i"><Name_array id="i-a" count="3">LINEAR LINEAR LINEAR</Name_array>
+        <technique_common><accessor source="#i-a" count="3" stride="1"><param name="INTERPOLATION" type="name"/></accessor></technique_common></source>
+      <sampler id="s"><input semantic="INPUT" source="#t"/><input semantic="OUTPUT" source="#m"/><input semantic="INTERPOLATION" source="#i"/></sampler>
+      <channel source="#s" target="bone/matrix"/>
+    </animation>
+    <animation id="root-anim">
+      <source id="t2"><float_array id="t2-a" count="2">0 1</float_array>
+        <technique_common><accessor source="#t2-a" count="2" stride="1"><param name="TIME" type="float"/></accessor></technique_common></source>
+      <source id="r2"><float_array id="r2-a" count="2">0 90</float_array>
+        <technique_common><accessor source="#r2-a" count="2" stride="1"><param name="ANGLE" type="float"/></accessor></technique_common></source>
+      <sampler id="s2"><input semantic="INPUT" source="#t2"/><input semantic="OUTPUT" source="#r2"/></sampler>
+      <channel source="#s2" target="root/rotY.ANGLE"/>
+    </animation>
+  </library_animations>
+  <library_visual_scenes>
+    <visual_scene id="scene">
+      <node id="root" name="root" type="NODE">
+        <rotate sid="rotY">0 1 0 0</rotate>
+        <node id="bone" name="bone" sid="bone" type="JOINT">
+          <matrix sid="matrix">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix>
+        </node>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene><instance_visual_scene url="#scene"/></scene>
+</COLLADA>

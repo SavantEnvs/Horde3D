@@ -1,0 +1,11 @@
+project: savantenvs/Horde3D
+target: load_pipeline
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/load_pipeline/testsuite
+
+cmds:
+  - cmd: /mayhem/load_pipeline
+    libfuzzer: true
+    timeout: 5

@@ -1,0 +1,11 @@
+project: savantenvs/Horde3D
+target: load_shader
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/load_shader/testsuite
+
+cmds:
+  - cmd: /mayhem/load_shader
+    libfuzzer: true
+    timeout: 5

@@ -1,0 +1,11 @@
+project: savantenvs/Horde3D
+target: colladaconv_anim
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/colladaconv_anim/testsuite
+
+cmds:
+  - cmd: /mayhem/colladaconv_anim
+    libfuzzer: true
+    timeout: 5
